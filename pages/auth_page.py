@@ -7,9 +7,9 @@ class LoginPage:
     
     # close ads jika ada
     def close_ads_if_visible(self):
-        close_button = self.page.locator("#card").get_by_text(LoginLocator.button_close_ads[0], exact=LoginLocator.button_close_ads[1])
-        if close_button.count() > 0:
-            close_button.click()
+        # jika url mengandung "#google_vignette", mouse click di halaman luar kotak iklan
+        if "#google_vignette" in self.page.url:
+            self.page.mouse.click(10, 10)
 
     # Verify home page
     def verify_home_page(self):

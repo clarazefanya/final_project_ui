@@ -8,6 +8,16 @@ SEARCH_DATA = {
         },
      "keyword_product": {
             "search": "dress",
-            "results": ["Sleeveless Dress", "Stylish Dress", "Sleeves Top and Short - Blue & Pink"]
+            "results": [
+                "Sleeveless Dress", 
+                "Stylish Dress", 
+                "Sleeves Top and Short - Blue & Pink",
+                "Sleeveless Unicorn Patch Gown - Pink",
+                "Cotton Mull Embroidered Dress",
+                "Blue Cotton Indie Mickey Dress",
+                "Long Maxi Tulle Fancy Dress Up Outfits -Pink",
+                "Sleeveless Unicorn Print Fit & Flare Net Dress - Multi",
+                "Rose Pink Embroidered Maxi Dress",
+                ]
         },
 }

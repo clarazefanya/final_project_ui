@@ -9,9 +9,9 @@ class ProductsPage:
         
     # close ads jika ada
     def close_ads_if_visible(self):
-        close_button = self.page.frame_locator("iframe").get_by_text(LoginLocator.button_close_ads[0], exact=LoginLocator.button_close_ads[1])
-        if close_button.count() > 0:
-            close_button.click()
+        # jika url mengandung "#google_vignette", mouse click di halaman luar kotak iklan
+        if "#google_vignette" in self.page.url:
+            self.page.mouse.click(10, 10)
 
     # Click on 'Products' button
     def click_button_products(self):
@@ -35,11 +35,11 @@ class ProductsPage:
     
     # Verify all the products related to search are visible
     # 1. arahkan kursor ke product
-    def hover_products(self):
-        self.page.locator("div.product-image-wrapper").hover()
+    def hover_products(self, product_name):
+        self.page.locator("div.product-image-wrapper").filter(has_text=product_name).hover()
     # 2. verify nama product    
     def verify_search_results(self, result):
-        return self.page.get_by_text(f"{result}", exact=True)
+        return self.page.locator("div.product-image-wrapper").filter(has_text=result).get_by_text(result, exact=True).first
     
     # Verify jumlah product yang muncul
     def verify_product_results_count(self):
